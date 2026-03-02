@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Curse | A sua última academia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Gym <span>Curse</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#contato">Matricule-se</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Quebre a Maldição do Sedentarismo</h1>
+        <p>A Gym Curse não é apenas uma academia. É o seu novo ritual diário para forjar disciplina, força e resultados reais.</p>
+        <a href="#planos" class="btn">Comece o Treino Agora</a>
+    </section>
+
+    <section id="planos" class="planos">
+        <h2>Escolha seu Plano</h2>
+        <div class="cards-container">
+            <div class="card">
+                <h3>Iniciante</h3>
+                <div class="preco">R$ 89<span>/mês</span></div>
+                <ul>
+                    <li>✓ Acesso área de musculação</li>
+                    <li>✓ Horário livre</li>
+                    <li>✗ Aulas em grupo</li>
+                </ul>
+                <a href="#formMatricula" class="btn" style="width: 100%;">Assinar</a>
+            </div>
+            <div class="card">
+                <h3>Mutante</h3>
+                <div class="preco">R$ 129<span>/mês</span></div>
+                <ul>
+                    <li>✓ Acesso área de musculação</li>
+                    <li>✓ Horário livre</li>
+                    <li>✓ Aulas em grupo (Cross, FitDance)</li>
+                </ul>
+                <a href="#formMatricula" class="btn" style="width: 100%;">Assinar</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <h2>Pronto para começar?</h2>
+        <p style="margin: 15px 0 30px 0;">Deixe seu contato e nossa equipe falará com você.</p>
+        
+        <form id="formMatricula">
+            <input type="text" id="nome" placeholder="Seu Nome Completo" required>
+            <input type="email" id="email" placeholder="Seu Melhor E-mail" required>
+            <button type="submit" class="btn">Solicitar Contato</button>
+        </form>
+
+        <p>&copy; 2026 Gym Curse. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Intercepta o envio do formulário para demonstrar funcionalidade
+        document.getElementById('formMatricula').addEventListener('submit', function(event) {
+            // Evita que a página recarregue
+            event.preventDefault();
+            
+            // Pega o nome do usuário para uma mensagem personalizada
+            const nome = document.getElementById('nome').value;
+            
+            // Exibe um alerta
+            alert(`Bem-vindo(a) à família Gym Curse, ${nome}! Nossa equipe entrará em contato em breve para finalizar sua matrícula.`);
+            
+            // Limpa o formulário
+            this.reset();
+        });
+
+        // Efeito simples no header ao rolar a página
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(18, 18, 18, 1)';
+            } else {
+                header.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
+            }
+        });
+    </script>
+
+</body>
+</html>
